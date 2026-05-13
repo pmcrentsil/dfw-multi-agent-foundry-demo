@@ -1,0 +1,3 @@
+Terminal D wait time 25 minutes
+Terminal A wait time 10 minutes
+Incident note: delayed passenger flow near Terminal D checkpoint

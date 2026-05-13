@@ -1,0 +1,90 @@
+{
+  "run_id": "7c459a77-6815-40f3-ae06-69bb36b21e78",
+  "steps": [
+    {
+      "agent": "Ingestion Agent",
+      "status": "success",
+      "latency_ms": 13.18,
+      "input_summary": "Load latest raw DFW JSON payload.",
+      "output_summary": "Loaded payload with 6 service groups.",
+      "facts_count": 6,
+      "warnings": []
+    },
+    {
+      "agent": "OCR Agent",
+      "status": "success",
+      "latency_ms": 4.32,
+      "input_summary": "Run OCR stage using Document Intelligence when available.",
+      "output_summary": "Created 4 OCR facts from fallback text.",
+      "facts_count": 4,
+      "warnings": [
+        "Document Intelligence not configured. Used local fallback OCR text."
+      ]
+    },
+    {
+      "agent": "Normalization Agent",
+      "status": "success",
+      "latency_ms": 1.72,
+      "input_summary": "Normalize traffic, passenger, flight, incident, forecast, volume, and OCR data.",
+      "output_summary": "Created 896 normalized records.",
+      "facts_count": 896,
+      "warnings": []
+    },
+    {
+      "agent": "Rules Agent",
+      "status": "success",
+      "latency_ms": 0.77,
+      "input_summary": "Apply deterministic thresholds for delays, volume, incidents, forecast, and OCR signals.",
+      "output_summary": "Generated 24 structured facts.",
+      "facts_count": 24,
+      "warnings": []
+    },
+    {
+      "agent": "Traffic Agent",
+      "status": "success",
+      "latency_ms": 0.01,
+      "input_summary": "Review structured traffic facts.",
+      "output_summary": "Selected 5 traffic facts.",
+      "facts_count": 5,
+      "warnings": []
+    },
+    {
+      "agent": "Passenger Agent",
+      "status": "success",
+      "latency_ms": 0.01,
+      "input_summary": "Review structured passenger and flight facts.",
+      "output_summary": "Selected top terminal volume facts.",
+      "facts_count": 6,
+      "warnings": []
+    },
+    {
+      "agent": "Incident Agent",
+      "status": "success",
+      "latency_ms": 0.01,
+      "input_summary": "Review structured incident facts.",
+      "output_summary": "Active incidents: 0. Closed incidents: 22.",
+      "facts_count": 1,
+      "warnings": []
+    },
+    {
+      "agent": "OCR Review Agent",
+      "status": "success",
+      "latency_ms": 0.01,
+      "input_summary": "Review OCR facts from Document Intelligence or fallback extraction.",
+      "output_summary": "Selected 4 OCR facts.",
+      "facts_count": 4,
+      "warnings": []
+    },
+    {
+      "agent": "Foundry Report Agent",
+      "status": "success",
+      "latency_ms": 0.07,
+      "input_summary": "Send selected structured facts only to the response layer.",
+      "output_summary": "Generated grounded operational answer.",
+      "facts_count": 16,
+      "warnings": [
+        "Foundry or Azure OpenAI credentials are not configured. Used local grounded response composer."
+      ]
+    }
+  ]
+}
