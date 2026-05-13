@@ -641,3 +641,4 @@ If you want to demo without sign in, set:
 ```env
 ENTRA_AUTH_ENABLED=false
 ```
+# dfw-multi-agent-foundry-demo
